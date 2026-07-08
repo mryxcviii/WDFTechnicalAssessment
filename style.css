@@ -1,0 +1,237 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    /* Reference to the background image file verbatim */
+    background-image: url('https://images-assets.nasa.gov/image/art002e009287/art002e009287~large.jpg?w=1920&h=1280&fit=clip&crop=faces%2Cfocalpoint');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Keeps image still while scrolling */
+    
+    /* Fallback and overlay color (a very dark space blue) */
+    background-color: #05070a;
+    color: #e0f2fe; /* Light sky blue-white for main text for high contrast */
+    
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* --- Layout Containers --- */
+header, main, footer {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 2rem;
+    /* Translucent dark background overlay for content readability */
+    background-color: rgba(10, 17, 26, 0.85); 
+    border-radius: 12px;
+    border: 1px solid rgba(102, 204, 255, 0.2); /* Faint blue border */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5); /* Soft shadow for depth */
+}
+
+/* --- Typography --- */
+h1, h2, h3 {
+    /* Using bright accents seen in the Earth image */
+    color: #00d4ff; 
+    font-weight: 600;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-top: 0;
+    text-align: center;
+}
+
+h2 {
+    font-size: 1.8rem;
+    border-bottom: 2px solid rgba(0, 212, 255, 0.3);
+    padding-bottom: 0.5rem;
+    margin-top: 0;
+}
+
+p, ul, table {
+    margin-bottom: 1.5rem;
+}
+
+a {
+    color: #00d4ff; /* Accent link color */
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+a:hover {
+    color: #ffffff;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
+}
+
+hr {
+    border: none;
+    height: 1px;
+    background-color: rgba(102, 204, 255, 0.1);
+    margin: 1rem 0;
+}
+
+/* --- Header & Navigation --- */
+header {
+    text-align: center;
+}
+
+header nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 0 0;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+}
+
+header nav ul li a {
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+/* --- About Section & Profile Image --- */
+#about {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 2rem;
+    align-items: center;
+    text-align: center;
+}
+
+#about img {
+    display: block;
+    margin: 0 auto;
+    max-width: 180px;
+    border-radius: 50%; /* Circular image */
+    border: 4px solid #00d4ff; /* Thick accented border */
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.4); /* Glow effect */
+}
+
+#about article {
+    width: 100%;
+    min-width: 280px; /* Minimum width before wrapping */
+    flex: 1;
+    text-align: left;
+}
+
+#about h3 {
+    color: #ffffff; /* Bright white for subheaders */
+    margin-bottom: 0.5rem;
+}
+
+#about ul {
+    padding-left: 1.2rem;
+}
+
+/* --- Table Styles (Projects) --- */
+.table-responsive {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse; 
+    border: none; 
+    background-color: rgba(255, 255, 255, 0.05); 
+}
+
+table th, table td {
+    text-align: left;
+    padding: 1rem;
+    border-bottom: 1px solid rgba(102, 204, 255, 0.1);
+}
+
+table th {
+    background-color: rgba(0, 212, 255, 0.1); 
+    color: #ffffff;
+    font-weight: bold;
+}
+
+table tr:last-child td {
+    border-bottom: none;
+}
+
+/* --- Footer --- */
+footer {
+    text-align: center;
+    font-size: 0.9rem;
+    margin-bottom: 4rem; 
+}
+
+footer h2 {
+    text-align: center;
+    border: none;
+}
+
+footer p {
+    margin: 0.5rem 0;
+}
+
+/* =========================================
+   TASK 1: RESPONSIVE CSS MEDIA QUERIES 
+   ========================================= */
+
+/* Tablet Media Query (Max Width: 768px) */
+@media (max-width: 768px) {
+    header, main, footer {
+        padding: 1.5rem;
+        margin: 1rem auto;
+        width: 92%;
+    }
+    
+    header nav ul {
+        gap: 1.5rem;
+    }
+
+    #about {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    #about article {
+        text-align: center;
+    }
+    
+    #about ul {
+        display: inline-block;
+        text-align: left;
+    }
+}
+
+/* Mobile Media Query (Max Width: 480px) */
+@media (max-width: 480px) {
+    header, main, footer {
+        padding: 1rem;
+        margin: 0.5rem auto;
+        width: 95%;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    header nav ul {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    header nav ul li a {
+        display: block;
+        padding: 10px;
+        border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+    }
+
+    header nav ul li:last-child a {
+        border-bottom: none;
+    }
+
+    table th, table td {
+        padding: 0.6rem;
+        font-size: 0.85rem;
+    }
+}
